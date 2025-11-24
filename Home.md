@@ -1,6 +1,10 @@
 # Árbol Genealógico
 
-## Índice de Documentación
+## Autores
+
+Este proyecto fue desarrollado por Miguel Valdelomar Martínez, Alanna Mendoza Fonseca y Máyerlin Dilana Gamboa Gonzalez.
+
+## Índice 
 
 1. [Introducción](#introducción)
 2. [Diagrama de Arquitectura](Diagrama-de-Arquitectura)
@@ -10,66 +14,84 @@
 
 ## Introducción
 
-Este proyecto fue realizado durante noviembre del 2025 para el curso de Algoritmos y Estructuras de Datos I, impartido por la Escuela de Ingeniería en Computadores, perteneciente al Tecnológico de Costa Rica. Su desarrollo consistió en crear una aplicación capaz de representar un árbol genealógico de forma interactiva dentro de Godot 4.5.1 empleando el lenguaje de programación C#, esto con el fin de implementar grafos mediante un sistema que integrara tanto la organización lógica de los datos como su visualización sobre un mapa. Para lograrlo fue necesario implementar desde cero las estructuras que modelan el linaje familiar y un grafo que registra las ubicaciones reales de cada integrante mediante coordenadas, lo que permitió profundizar en la relación entre los fundamentos de estructuras de datos y su aplicación práctica (Escuela de Ingeniería en Computadores, 2025).
+Este proyecto fue realizado durante el II semestre del 2025 para el curso de Algoritmos y Estructuras de Datos I, impartido por la Escuela de Ingeniería en Computadores, perteneciente al Tecnológico de Costa Rica. Su desarrollo consistió en crear una aplicación capaz de representar un árbol genealógico de forma interactiva dentro de Godot 4.5.1 empleando el lenguaje de programación C#, esto con el fin de implementar grafos mediante un sistema que integrara tanto la organización lógica de los datos como su visualización sobre un mapa. Para lograrlo fue necesario implementar desde cero las estructuras que modelan el linaje familiar y un grafo que registra las ubicaciones reales de cada integrante mediante coordenadas, lo que permitió profundizar en la relación entre los fundamentos de estructuras de datos y su aplicación práctica (Escuela de Ingeniería en Computadores, 2025).
 
 A lo largo del proceso, el trabajo se orientó a tres objetivos centrales: mantener un linaje familiar como árbol y grafo coherentes, gestionar la información esencial de cada persona y mostrar las conexiones entre familiares junto con las distancias, la proximidad y las direcciones geográficas que los relacionan. Esto implicó tomar decisiones de diseño, tratar datos personales de forma organizada y asegurar que la interfaz presentara la red familiar de manera clara y comprensible. De esta forma, el proyecto integró el modelado del árbol, la construcción del grafo y la visualización interactiva del mapa dentro de un mismo sistema funcional (Escuela de Ingeniería en Computadores, 2025).
 
-## Descripción General del Sistema
+## Diagrama de arquitectura
+El sistema se divide en tres capas: la capa de presentación (UI) maneja toda la interacción con el usuario, la capa de lógica de negocio (Core) contiene los modelos y estructuras de datos, y los recursos de Godot almacenan las escenas e imágenes. Esta separación hace que la interfaz gráfica dependa de la lógica pero no al revés, lo que facilita hacer pruebas independientes de cada capa y permite cambiar la UI sin afectar el funcionamiento interno del árbol genealógico y el grafo geográfico.
 
-El sistema permite crear y gestionar un árbol genealógico completo donde cada miembro contiene información personal, fotografía, ubicación geográfica y relaciones familiares. La aplicación cuenta con dos vistas principales: una interfaz para ingresar y visualizar el árbol genealógico jerárquicamente, y un mapa mundial interactivo que muestra dónde vive cada familiar con análisis de distancias.
+La capa Core contiene los modelos de datos (Persona) y las estructuras que administran el árbol genealógico y el grafo geográfico. Entre Core y UI existe una capa de lógica que coordina las solicitudes y actualizaciones. La capa UI en Godot incluye cuatro componentes principales: MainMenu coordina la navegación entre escenas, AgregarPersona gestiona el formulario de ingreso validando datos y actualizando simultáneamente el árbol y el grafo, VisualizadorArbol muestra el estado del árbol para debugging, y MapaUI visualiza la distribución geográfica de los familiares consultando las distancias del grafo.
 
-## Características Principales
+La división del sistema de este modo se hizo para mejorar la claridad, escalabilidad y facilidad de pruebas. Usar Godot junto con un proyecto de pruebas unitarias generaba conflictos de duplicación de archivos entre ambos compiladores, por lo que fue necesario organizar el código del Core en un espacio independiente. Asimismo, la UI solo se encarga de mostrar información y capturar entradas del usuario, mientras que toda la lógica de cálculos y validaciones queda en el Core, lo que permite ejecutar las pruebas sin necesitar el motor gráfico.
+A continuación se encuentra el diagrama de arquitectura, el cual muestra cómo se comunican los módulos principales y cómo se distribuyen las responsabilidades dentro del sistema. 
 
-- Agregar miembros de la familia con información completa: nombre, cédula, fecha de nacimiento, fotografía y coordenadas de residencia
-- Gestionar relaciones familiares entre padres, madres, hijos y cónyuges con validación automática de coherencia
-- Calcular generaciones automáticamente basándose en el linaje familiar
-- Visualizar el árbol genealógico de forma jerárquica por generaciones
-- Mostrar un mapa mundial interactivo con la ubicación de cada familiar
-- Hacer click en cada persona del mapa para ver distancias con todos los demás
-- Proporcionar estadísticas: par de familiares más cercanos, más lejanos y distancia promedio
-- Validar que las coordenadas ingresadas correspondan a tierra y no a océanos
-- Pruebas unitarias que garantizan la calidad del código
+![alt](url)
 
-## Tecnologías Utilizadas
+## Diagrama de Clases
 
-- **Lenguaje:** C# con .NET 8.0
-- **Motor gráfico:** Godot 4.5.1
-- **Framework de pruebas:** xUnit
-- **Control de versiones:** Git y GitHub
-- **Estructuras de datos:** Implementadas desde cero sin librerías externas
+El diagrama organiza la estructura interna del sistema en tres paquetes principales: Models, DataStructures y UI, de manera que esta separación mantiene un código modular, fácil de mantener y sin dependencias innecesarias entre capas, siguiendo el principio de separación de responsabilidades.
 
-## Estructura del Proyecto
+El paquete Models contiene las entidades base del dominio como Persona, que representa datos puros con información personal, relaciones familiares y coordenadas geográficas, mientras que el paquete DataStructures concentra las estructuras lógicas que gestionan relaciones y cálculos complejos. En DataStructures Arbol implementa un árbol n-ario para el linaje familiar, mientras que Grafo representa un grafo completo para distancias geográficas usando el patrón Singleton, junto con sus clases auxiliares NodoGrafo y AristaGrafo. De esta manera, el paquete UI agrupa todas las interfaces gráficas desarrolladas en Godot, manteniéndolas separadas de la lógica central para que solo se encarguen de mostrar información y recibir datos del usuario.
 
-El proyecto se organiza en tres componentes principales:
+Entre las clases existen tres tipos de relaciones: Arbol tiene composición con Persona dado que el árbol posee las personas, NodoGrafo tiene agregación con Persona dado que solo la referencia sin poseerla, y las clases UI dependen de las estructuras Core para realizar operaciones de lectura y escritura. Esta organización permite probar los modelos y estructuras sin inicializar el motor de Godot, ya que la UI depende del Core pero el Core no depende de la UI.
 
-### Arbol_Core.Models
+A continuación se muestra el diagrama de clases, el cual expone de manera organizada la relación entre las clases que conforman la aplicación, junto con los métodos y atributos que definen su comportamiento.
 
-Contiene la clase `Persona` que representa a cada miembro familiar.
+![alt](url)
 
-### Arbol_Core.DataStructures
+## Aprendizajes a la Vida Académica con este Proyecto
+Este proyecto demostró la importancia de plantear un enfoque sistemático al modelar problemas reales, pues la necesidad de representar simultáneamente un árbol genealógico y un grafo de relaciones geográficas exigió elegir estructuras de datos específicas para cada componente. Asimismo, el proceso de revisar y ajustar el sistema constantemente, considerando cómo podría adaptarse para manejar estructuras familiares más complejas, permitió desarrollar una mentalidad enfocada en la mejora continua del código.
 
-Contiene las clases:
+Durante la implementación, se evidenció que no basta con escribir código que compile, pues el comportamiento real del programa es el verdadero indicador de si la solución planteada es la adecuada, de modo que la validación de datos y la depuración de cálculos, así como la resolución de incoherencias entre la lógica y la visualización, contribuyeron a desarrollar un enfoque más riguroso del desarrollo de software.
 
-- **Arbol:** Implementa el árbol n-ario para gestionar el linaje
-- **Grafo:** Implementa el grafo completo para conexiones geográficas
-- **NodoGrafo y AristaGrafo:** Estructuras auxiliares del grafo
+El trabajo con Godot también reforzó la relevancia de comunicar información de manera clara e intuitiva, esto debido a que una interfaz bien diseñada facilita la interpretación de relaciones familiares, distancias geográficas y conexiones en el mapa sin depender de explicaciones externas. Asimismo, el proyecto introdujo el uso formal de documentación externa mediante el wiki de GitHub, lo que permitió mejorar la organización del trabajo y el desarrollo del hábito de documentar procesos de manera profesional.
 
-### ArbolGenealogico.scripts.UI
+Además, la colaboración en equipo resultó clave para el proyecto, pues no solo optimizó la organización, sino que también permitió mantener una base de código coherente y comprensible para todos los integrantes que intervinieron en su desarrollo. Finalmente, cabe destacar que el mayor logro consiste en la confianza ganada para enfrentar proyectos futuros, ya que la experiencia adquirida facilitará la descomposición de problemas complejos en partes manejables, la resolución de cada una de dichas partes y su integración en una aplicación funcional, coherente y con un proceso profesionalmente documentado.
 
-Contiene las clases:
+## Manual de Usuario
 
-- **MainMenu:** Navegación principal
-- **AgregarPersona:** Formulario de ingreso
-- **MapaUI:** Visualización del mapa interactivo
-- **VisualizadorArbol:** Debugging y visualización en consola
+Esta aplicación permite crear y gestionar árboles genealógicos de manera visual e interactiva, de modo que resulta ser una herramienta útil para el análisis y visualización de linajes familiares.
 
-## Navegación de la Documentación
+### Requisitos del Sistema
 
-Para explorar la documentación completa del proyecto, utilice el menú lateral de la wiki o los enlaces del índice al inicio de esta página. Cada sección proporciona información detallada sobre diferentes aspectos del sistema, desde su arquitectura técnica hasta instrucciones prácticas de uso.
+Para ejecutar este proyecto es necesario tener instalado Godot Engine 4.5.1 con soporte para .NET, junto con .NET SDK 8.0 o superior. Asimismo, se requiere Git para clonar el repositorio desde GitHub. 
 
-## Autores
+### Instalación
 
-Este proyecto fue desarrollado por Miguel Valdelomar Martinez, Alanna Mendoza Fonseca y Dilana Gamboa Gonzalez como parte del curso CE1103 Algoritmos y Estructuras de Datos I del Tecnológico de Costa Rica durante el segundo semestre de 2025.
+Se ha de clonar el repositorio mediante el comando git clone git clone https://github.com/AlannaMend27/Arbol-Genealogico.git. Posteriormente, se debe abrir Godot Engine y hacer clic en "Importar", navegando hasta la carpeta arbol/Arbol-Genealogico/ para seleccionar el archivo project.godot y finalizar con "Importar y Editar". Godot compilará automáticamente el proyecto C# durante la primera apertura, generando el ensamblado necesario para su ejecución.
+
+### Interfaz Principal
+
+La interfaz principal de la aplicación muestra dos botones, uno que muestra "Ingresar miembros" para la gestión de familiares y otro que indica "Ver mapa" para la visualización geográfica, de modo que la navegación se realiza exclusivamente mediante clics del mouse. Una vez se haya navegado a la siguiente ventana, es posible regresar al menú principal haciendo click sobre el botón “Volver”.
+
+![alt](url)
+
+### Gestión de Familiares
+
+Para el registro de familiares, se debe iniciar con los ancestros más antiguos y avanzar progresivamente hacia las generaciones recientes, comenzando por los miembros fundadores del árbol genealógico, y progresando gradualmente hasta las generaciones más recientes. El sistema presenta un formulario que requiere seleccionar inicialmente el tipo de persona a agregar, ya sea familiar o cónyuge, de modo que para familiares deben especificarse ambos padres, mientras para cónyuges debe identificarse su pareja correspondiente.
+
+El formulario solicita información obligatoria como nombre, apellido, género, cédula única, fecha de nacimiento, edad y coordenadas geográficas (latitud y longitud), complementándose con el campo opcional de fotografía en formato PNG o JPG. Asimismo, debe indicarse el estado vital mediante una casilla verificadora, la cual al marcar "fallecido" habilita los campos para fecha de defunción y edad al momento de la muerte. Cabe destacar que el sistema incluye validaciones automáticas que verifican formatos de fecha correctos y rangos válidos de coordenadas geográficas, entre otros. 
+
+![alt](url)
+
+### Visualización del Árbol Genealógico
+
+Se organiza automáticamente a los familiares en una estructura jerárquica que refleja las relaciones generacionales, de manera que cada miembro se representa mediante un nodo individual interconectado con líneas que definen claramente los parentescos. La interfaz permite navegar por el árbol mediante el arrastre de las barras de desplazamiento ubicadas en la parte inferior y lateral derecha del recuadro blanco. Además, al hacer clic en el ícono "i" dentro del cuadro azul situado en la esquina superior derecha de cada nodo, se despliega una ventana con la información básica del familiar correspondiente.
+
+![alt](url)
+
+### Mapa Interactivo
+
+Este transforma las coordenadas geográficas en una representación visual donde cada familiar se posiciona mediante un marcador con su fotografía. Las líneas amarillas interconectan los marcadores, formando una red que permite visualizar las distancias entre los miembros de la familia. Al hacer click sobre cualquier marcador, la interfaz muestra automáticamente las distancias que separan a esa persona del resto de los familiares, además de presentar los datos del familiar seleccionado en un espacio informativo ubicado en la parte inferior derecha. Asimismo, la función de zoom con la rueda del mouse permite un análisis más preciso de la distribución geográfica familiar.
+
+![alt](url)
+
+### Estadísticas y análisis
+
+En la misma ventana del mapa, específicamente en la parte derecha sobre el espacio destinado a la información del familiar, el sistema genera automáticamente análisis cuantitativos sobre la distribución geográfica de la familia. Las estadísticas presentadas incluyen la identificación del par de familiares más cercano y más lejano, calculados mediante algoritmos que procesan las coordenadas geográficas de cada miembro. Asimismo, se muestra la distancia promedio entre todos los familiares registrados en el árbol genealógico.
+
+![alt](url)
 
 ## Referencias
 
