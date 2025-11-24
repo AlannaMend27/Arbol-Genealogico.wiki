@@ -7,10 +7,10 @@ Este proyecto fue desarrollado por Miguel Valdelomar Martínez, Alanna Mendoza F
 ## Índice 
 
 1. [Introducción](#introducción)
-2. [Diagrama de Arquitectura](Diagrama-de-Arquitectura)
-3. [Diagrama de Clases](Diagrama-de-Clases)
-4. [Aprendizajes a la Vida Académica con este Proyecto](Aprendizajes)
-5. [Manual de Usuario](Manual-de-Usuario)
+2. [Diagrama de Arquitectura](#diagrama-de-arquitectura)
+3. [Diagrama de Clases](#diagrama-de-clases)
+4. [Aprendizajes a la Vida Académica con este Proyecto](#aprendizajes-a-la-vida-académica-con-este-proyecto)
+5. [Manual de Usuario](#manual-de-usuario)
 
 ## Introducción
 
