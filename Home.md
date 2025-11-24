@@ -38,7 +38,9 @@ La capa Core contiene los modelos de datos (Persona) y las estructuras que admin
 La división del sistema de este modo se hizo para mejorar la claridad, escalabilidad y facilidad de pruebas. Usar Godot junto con un proyecto de pruebas unitarias generaba conflictos de duplicación de archivos entre ambos compiladores, por lo que fue necesario organizar el código del Core en un espacio independiente. Asimismo, la UI solo se encarga de mostrar información y capturar entradas del usuario, mientras que toda la lógica de cálculos y validaciones queda en el Core, lo que permite ejecutar las pruebas sin necesitar el motor gráfico.
 A continuación se encuentra el diagrama de arquitectura, el cual muestra cómo se comunican los módulos principales y cómo se distribuyen las responsabilidades dentro del sistema. 
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/53fdbf06-64dd-4a5d-b368-2c5ccbeb7205" 
+     style="width: 80%; max-width: 900px; height: auto;" 
+     alt="Diagrama de arquitectura" />
 
 ## Diagrama de Clases
 
@@ -50,7 +52,9 @@ Entre las clases existen tres tipos de relaciones: Arbol tiene composición con 
 
 A continuación se muestra el diagrama de clases, el cual expone de manera organizada la relación entre las clases que conforman la aplicación, junto con los métodos y atributos que definen su comportamiento.
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/6d5c0a31-22d5-4025-b0b1-08c8d0225012" 
+     style="max-width: 100%; height: auto; max-height: 600px;" 
+     alt="DiagramaDeClases" />
 
 ## Aprendizajes a la Vida Académica con este Proyecto
 Este proyecto demostró la importancia de plantear un enfoque sistemático al modelar problemas reales, pues la necesidad de representar simultáneamente un árbol genealógico y un grafo de relaciones geográficas exigió elegir estructuras de datos específicas para cada componente. Asimismo, el proceso de revisar y ajustar el sistema constantemente, considerando cómo podría adaptarse para manejar estructuras familiares más complejas, permitió desarrollar una mentalidad enfocada en la mejora continua del código.
@@ -77,7 +81,9 @@ Se ha de clonar el repositorio mediante el comando git clone git clone https://g
 
 La interfaz principal de la aplicación muestra dos botones, uno que muestra "Ingresar miembros" para la gestión de familiares y otro que indica "Ver mapa" para la visualización geográfica, de modo que la navegación se realiza exclusivamente mediante clics del mouse. Una vez se haya navegado a la siguiente ventana, es posible regresar al menú principal haciendo click sobre el botón “Volver”.
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/40a77c7a-5393-4250-8ae6-c1f26fd97233" 
+     style="width: 80%; max-width: 900px; height: auto;" 
+     alt="Interfaz Principal" />
 
 ### Gestión de Familiares
 
@@ -85,7 +91,9 @@ Para el registro de familiares, se debe iniciar con los ancestros más antiguos 
 
 El formulario solicita información obligatoria como nombre, apellido, género, cédula única, fecha de nacimiento, edad y coordenadas geográficas (latitud y longitud), complementándose con el campo opcional de fotografía en formato PNG o JPG. Asimismo, debe indicarse el estado vital mediante una casilla verificadora, la cual al marcar "fallecido" habilita los campos para fecha de defunción y edad al momento de la muerte. Cabe destacar que el sistema incluye validaciones automáticas que verifican formatos de fecha correctos y rangos válidos de coordenadas geográficas, entre otros. 
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/2c19b31c-2dbb-4bbf-8897-d0eab22e6df1" 
+     style="width: 80%; max-width: 900px; height: auto;" 
+     alt="Formulario de registro" />
 
 ### Visualización del Árbol Genealógico
 
@@ -97,13 +105,17 @@ Se organiza automáticamente a los familiares en una estructura jerárquica que 
 
 Este transforma las coordenadas geográficas en una representación visual donde cada familiar se posiciona mediante un marcador con su fotografía. Las líneas amarillas interconectan los marcadores, formando una red que permite visualizar las distancias entre los miembros de la familia. Al hacer click sobre cualquier marcador, la interfaz muestra automáticamente las distancias que separan a esa persona del resto de los familiares, además de presentar los datos del familiar seleccionado en un espacio informativo ubicado en la parte inferior derecha. Asimismo, la función de zoom con la rueda del mouse permite un análisis más preciso de la distribución geográfica familiar.
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/e53c82da-c0b1-4dce-8687-669db5fe3101" 
+     style="width: 80%; max-width: 900px; height: auto;" 
+     alt="Mapa interactivo" />
 
 ### Estadísticas y análisis
 
 En la misma ventana del mapa, específicamente en la parte derecha sobre el espacio destinado a la información del familiar, el sistema genera automáticamente análisis cuantitativos sobre la distribución geográfica de la familia. Las estadísticas presentadas incluyen la identificación del par de familiares más cercano y más lejano, calculados mediante algoritmos que procesan las coordenadas geográficas de cada miembro. Asimismo, se muestra la distancia promedio entre todos los familiares registrados en el árbol genealógico.
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/eb26a322-566f-414b-b980-4d2edbdecff9" 
+     style="width: 80%; max-width: 900px; height: auto;" 
+     alt="Estadísticas y análisis" />
 
 ## Referencias
 
