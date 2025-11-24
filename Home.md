@@ -11,6 +11,14 @@ Este proyecto fue desarrollado por Miguel Valdelomar Martínez, Alanna Mendoza F
 3. [Diagrama de Clases](#diagrama-de-clases)
 4. [Aprendizajes a la Vida Académica con este Proyecto](#aprendizajes-a-la-vida-académica-con-este-proyecto)
 5. [Manual de Usuario](#manual-de-usuario)
+   - [Requisitos del Sistema](#requisitos-del-sistema)
+   - [Instalación](#instalación)
+   - [Interfaz Principal](#interfaz-principal)
+   - [Gestión de Familiares](#gestión-de-familiares)
+   - [Visualización del Árbol Genealógico](#visualización-del-árbol-genealógico)
+   - [Mapa Interactivo](#mapa-interactivo)
+   - [Estadísticas y análisis](#estadísticas-y-análisis)
+6. [Referencias](#referencias)
 
 ## Introducción
 
