@@ -100,7 +100,9 @@ El formulario solicita información obligatoria como nombre, apellido, género, 
 
 Se organiza automáticamente a los familiares en una estructura jerárquica que refleja las relaciones generacionales, de manera que cada miembro se representa mediante un nodo individual interconectado con líneas que definen claramente los parentescos. La interfaz permite navegar por el árbol mediante el arrastre de las barras de desplazamiento ubicadas en la parte inferior y lateral derecha del recuadro blanco. Además, al hacer clic en el ícono "i" dentro del cuadro azul situado en la esquina superior derecha de cada nodo, se despliega una ventana con la información básica del familiar correspondiente.
 
-![alt](url)
+<img src="https://github.com/user-attachments/assets/04cbd916-7542-4c59-bc9e-57cd1e035c92" 
+     style="width: 80%; max-width: 900px; height: auto;" 
+     alt="Arbol Ejemplo" />
 
 ### Mapa Interactivo
 
