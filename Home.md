@@ -122,7 +122,10 @@ En la misma ventana del mapa, específicamente en la parte derecha sobre el espa
 
 Para ejecutar las pruebas unitarias del proyecto, es necesario navegar al directorio arbol/Arbol.Tests y seguidamente ejecutar el comando dotnet test. Esta separación es necesaria porque Godot genera conflictos de nombres entre `Godot.NET.Sdk` y el SDK estándar de .NET, lo cual hace que no sea posible mantener las pruebas unitarias y el proyecto principal en la misma solución.
 
-<img width="1918" height="1012" alt="pruebas_unitarias" src="https://github.com/user-attachments/assets/7d0a8f0f-5cb0-4947-ac4c-c87585aecf64" />
+
+<img src="https://github.com/user-attachments/assets/7d0a8f0f-5cb0-4947-ac4c-c87585aecf64" 
+     style="width: 80%; max-width: 900px; height: auto;" 
+     alt="Pruebas Unitarias" />
 
 ## Referencias
 
