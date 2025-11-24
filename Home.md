@@ -22,7 +22,8 @@ Este proyecto fue desarrollado por:
    - [Visualización del Árbol Genealógico](#visualización-del-árbol-genealógico)
    - [Mapa Interactivo](#mapa-interactivo)
    - [Estadísticas y análisis](#estadísticas-y-análisis)
-6. [Referencias](#referencias)
+6. [Pruebas Unitarias](#pruebas-unitarias)
+7. [Referencias](#referencias)
 
 ## Introducción
 
@@ -116,6 +117,12 @@ En la misma ventana del mapa, específicamente en la parte derecha sobre el espa
 <img src="https://github.com/user-attachments/assets/eb26a322-566f-414b-b980-4d2edbdecff9" 
      style="width: 80%; max-width: 900px; height: auto;" 
      alt="Estadísticas y análisis" />
+
+## Pruebas Unitarias
+
+Para ejecutar las pruebas unitarias del proyecto, es necesario navegar al directorio arbol/Arbol.Tests y seguidamente ejecutar el comando dotnet test. Esta separación es necesaria porque Godot genera conflictos de nombres entre `Godot.NET.Sdk` y el SDK estándar de .NET, lo cual hace que no sea posible mantener las pruebas unitarias y el proyecto principal en la misma solución.
+
+![alt](url)
 
 ## Referencias
 
