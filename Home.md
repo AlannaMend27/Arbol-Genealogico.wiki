@@ -2,7 +2,11 @@
 
 ## Autores
 
-Este proyecto fue desarrollado por Miguel Valdelomar Martínez, Alanna Mendoza Fonseca y Máyerlin Dilana Gamboa Gonzalez.
+Este proyecto fue desarrollado por:
+
+- Máyerlin Dilana Gamboa Gonzalez
+- Alanna Mendoza Fonseca
+- Miguel Valdelomar Martínez
 
 ## Índice 
 
