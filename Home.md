@@ -122,8 +122,7 @@ En la misma ventana del mapa, específicamente en la parte derecha sobre el espa
 
 ## Pruebas Unitarias
 
-Para ejecutar las pruebas unitarias del proyecto, es necesario navegar al directorio arbol/Arbol.Tests y seguidamente ejecutar el comando dotnet test. Esta separación es necesaria porque Godot genera conflictos de nombres entre `Godot.NET.Sdk` y el SDK estándar de .NET, lo cual hace que no sea posible mantener las pruebas unitarias y el proyecto principal en la misma solución.
-
+El proyecto incluye 22 pruebas unitarias implementadas con xUnit que verifican el correcto funcionamiento de las estructuras de datos y la lógica del sistema. Se pueden ejecutar las pruebas utilizando el PowerShell de Windows, para lo cual es necesario abrir el Explorador de Archivos y navegar hasta la carpeta arbol/Arbol.Tests, luego presionar Shift mientras se hace clic derecho en un espacio vacío de la carpeta y seleccionar "Abrir en Terminal" o "Abrir ventana de PowerShell aquí", lo que abrirá una ventana donde debe ejecutarse el comando `dotnet test`. No obstante, también se pueden ejecutar desde Visual Studio abriendo el Test Explorer. Si todo funciona correctamente, se mostrará que las 22 pruebas se ejecutaron sin errores, con un mensaje indicando "total: 22; con errores: 0; correcto: 22". 
 
 <img src="https://github.com/user-attachments/assets/7d0a8f0f-5cb0-4947-ac4c-c87585aecf64" 
      style="width: 80%; max-width: 900px; height: auto;" 
